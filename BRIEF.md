@@ -8,7 +8,12 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 - Event: July 12–16, 2027 (Monday to Friday), Dawson School Innovation Center, Lafayette, Colorado
 - Audience: intermediate to advanced maker educators from K–12 schools, libraries and colleges, local and out of state
-- Model: a real client brief each year (2026 client: WOW Children's Museum, Lafayette)
+- Model: a real client brief each year. 2026 and 2027 client: WOW Children's Museum, Lafayette
+- Hours: 8 a.m. to 4 p.m. each day
+- Cost: $400 early-bird (on or before January 31, 2027); $475 regular (February 1 to June 11, 2027). Includes lunch each day plus materials and equipment in the makerspace
+- Cancellation: 50% refund through May 31, 2027; no refunds after
+- Contact: Chris Supiro, Makerspace Director, csupiro@dawsonschool.org
+- Official "What" (registration page): "Dawson MakerEd Jam is a week of client-connected making for experienced maker educators. You'll take on a real project for a community partner: learning their needs, working in a team to design and prototype within their constraints, and building toward a finished piece that people in our community will actually use. Facilitators work alongside every team as design and production partners, so you'll learn new tools and workflows from experts while sharing the skills you already bring."
 - Registration: https://host.nxt.blackbaud.com/registration-form/?formId=772fc076-c6b4-4987-a505-0e14e0716675&envId=p-LwzJvxHwJEGz7UIIAmVtjQ&zone=usa
 - Owner: Chris Supiro, Makerspace Director
 
@@ -57,5 +62,6 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 ## Open items
 
 - Gear Garden image (frame grab or phone photo), hero loop, film on YouTube, logo files
-- 2027 pricing, what's included, cancellation policy and date, public contact
+- Busy Board photo set (about 40) to sort for the gallery
 - Media releases for faces and children before anything goes public
+- Enable GitHub Pages (Settings > Pages > Deploy from branch > main, root) after the first push

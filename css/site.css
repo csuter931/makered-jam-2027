@@ -87,14 +87,18 @@ a{color:inherit}
 .join{background:var(--paper);padding-block:clamp(56px,8vw,104px)}
 .join .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,5vw,72px)}
 .join .cta{margin-top:28px}
-.join dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0}
+.join dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px;margin:0}
+.price{display:block;margin-bottom:6px}
+.price b{font-size:24px;font-weight:900;color:var(--fig);margin-right:4px}
+.ask{margin:28px 0 0;max-width:36ch;color:var(--muted);font-size:16px}
+.ask a{color:var(--head);font-weight:700}
 .join dt{font-weight:800;color:var(--head);margin-bottom:6px}
 .join dd{margin:0}
 .join .note{color:var(--muted);opacity:1}
 footer{background:var(--royal);color:#c9d6ea;font-size:15px;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
 footer .inner{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 footer a{color:#fff}
-@media(max-width:860px){.top nav{display:none}.intro .inner,.join .inner{grid-template-columns:minmax(0,1fr)}.join dl{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:860px){.top nav{display:none}.intro .inner,.join .inner{grid-template-columns:minmax(0,1fr)}.join dl{gap:20px}}
 @media(max-width:760px){
 .sticky{gap:12px;padding-block:14px 18px}
 .step{font-size:13px;gap:7px}

@@ -38,7 +38,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 | Atomic Orange (PMS 157) | #FF9966 | Register buttons, drive gear, progress; always behind navy text, never as text on white |
 
 - Fonts: Nunito Sans (Avenir stand-in) for everything; Crimson Pro italic (Minion stand-in) only for "The hard part" notes.
-- Logo: approved files only (Employee Resources > Marketing and Branding). Never recolour or stretch; clear space = height of "SCHOOL"; min 0.375 in. Brand questions: marcomm@dawsonschool.org.
+- Logo: approved files only. In use: img/dawson-logo-reversed.png = DAWSON_School Logos_RGB_Final_RVSD.png from Brand Guidelines > Logos > Dawson School Logos_Full (trimmed, not altered). Never recolour or stretch; clear space = height of "SCHOOL"; min 0.375 in. Brand questions: marcomm@dawsonschool.org.
 
 ## Scroll pieces: rules
 
@@ -61,7 +61,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 ## Open items
 
-- Gear Garden image (frame grab or phone photo), hero loop, film on YouTube, logo files
+- Gear Garden image (frame grab or phone photo), hero loop, film on YouTube
 - Busy Board photo set (about 40) to sort for the gallery
-- Media releases for faces and children before anything goes public
+- Media releases (last step): all 2026 participants signed waivers; the child in the article photos has a parent's release. Check any new photos against that.
 - Enable GitHub Pages (Settings > Pages > Deploy from branch > main, root) after the first push

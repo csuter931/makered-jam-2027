@@ -23,7 +23,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - Fresh 2027 look, inside Dawson brand standards.
 - The work carries the page: Shawn Hymel's film and the event photos. Lean text, no day-by-day timeline, no facilitator bios, no long FAQ.
 - Two scroll pieces only: the pinned "From prototype to the floor" section and the gear-train divider. Everything else scrolls normally.
-- Hero becomes a muted 10–15 s loop cut from Shawn's footage (currently a still).
+- Hero: muted 10 s loop of the CNC router cutting Busy Board route channels (media/cnc-loop.mp4 + .webm, from IMG_1913.MOV in the Busy Board folder). Hidden under reduced motion; poster frame shows instead.
 
 ## Brand (Dawson Brand Manual Quick Reference Guide, 2023)
 
@@ -57,11 +57,12 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 - Photo and video sources: see the MakerEd Jam project doc "reference/makered-jam-2026-photo-and-video-sources.md"
 - Busy Board photos: Innovation and Technology Drive > I.C. Workshops > MakerEd Jam > MakerEd Jam 2026 > Busy Board
+- Photo strip (img/busy/01–08) comes from that folder: IMG_1894, IMG_1910, 4DD4FFE3, IMG_1923, IMG_9748, IMG_1918, IMG_1935, IMG_1941
 - Shawn's footage: https://drive.google.com/drive/folders/1o3y-C43knL134rCdSGdJ8BXw8BtGxFI0
 
 ## Open items
 
-- Gear Garden image (frame grab or phone photo), hero loop, film on YouTube
-- Busy Board photo set (about 40) to sort for the gallery
+- Gear Garden image (frame grab or phone photo); film on YouTube; Shawn's footage may replace the CNC hero loop
+- Credit or permission: the Busy Board installed photo (img/busy-board-installed.jpg) matches an image from Jack Solomon's Unrulr post
 - Media releases (last step): all 2026 participants signed waivers; the child in the article photos has a parent's release. Check any new photos against that.
 - Enable GitHub Pages (Settings > Pages > Deploy from branch > main, root) after the first push

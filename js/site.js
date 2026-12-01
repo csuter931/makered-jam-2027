@@ -106,6 +106,17 @@ steps.forEach((s, k) => s.addEventListener('click', () => {
 }));
 if (reduce) work.classList.add('static');
 
+/* Hero loop and the Busy Board photo reel */
+const loop = document.querySelector('.hero video');
+if (loop && reduce) { loop.removeAttribute('autoplay'); loop.pause(); }
+const reel = document.getElementById('reel');
+document.querySelectorAll('.sbtn').forEach(b => b.addEventListener('click', () => {
+  reel.scrollBy({ left: +b.dataset.dir * reel.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' });
+}));
+reel.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); reel.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * reel.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }); }
+});
+
 let queued = false;
 const tick = () => { queued = false; update(); spin(); };
 window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });

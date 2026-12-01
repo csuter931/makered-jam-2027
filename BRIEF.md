@@ -1,0 +1,61 @@
+# MakerEd Jam 2027 site: brief
+
+The working brief for this repo. Full plan (with comments): https://claude.ai/artifact/RAQYzz3nagQocd4WZJhSNu
+
+## What this is
+
+A single page that gets experienced maker educators to register for MakerEd Jam 2027, ideally before early-bird closes on January 31, 2027.
+
+- Event: July 12–16, 2027 (Monday to Friday), Dawson School Innovation Center, Lafayette, Colorado
+- Audience: intermediate to advanced maker educators from K–12 schools, libraries and colleges, local and out of state
+- Model: a real client brief each year (2026 client: WOW Children's Museum, Lafayette)
+- Registration: https://host.nxt.blackbaud.com/registration-form/?formId=772fc076-c6b4-4987-a505-0e14e0716675&envId=p-LwzJvxHwJEGz7UIIAmVtjQ&zone=usa
+- Owner: Chris Supiro, Makerspace Director
+
+## Decisions
+
+- Static HTML, CSS and JS, no build step. GitHub Pages serves the main branch root.
+- Fresh 2027 look, inside Dawson brand standards.
+- The work carries the page: Shawn Hymel's film and the event photos. Lean text, no day-by-day timeline, no facilitator bios, no long FAQ.
+- Two scroll pieces only: the pinned "From prototype to the floor" section and the gear-train divider. Everything else scrolls normally.
+- Hero becomes a muted 10–15 s loop cut from Shawn's footage (currently a still).
+
+## Brand (Dawson Brand Manual Quick Reference Guide, 2023)
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| Dawson Blue (PMS 286) | #0033A0 | gear band, figures, links |
+| Royal Blue (PMS 281) | #00205B | hero overlay, work section, footer |
+| Carolina Blue (PMS 542) | #7BB0D4 | gears, "finished" labels, focus rings |
+| White | #FFFFFF | page ground |
+| Alabaster (PMS 7527) | #EDEAE0 | Join us band, tape labels |
+| Light Sea Green (PMS 326) | #22ACA3 | gears only |
+| Atomic Orange (PMS 157) | #FF9966 | Register buttons, drive gear, progress; always behind navy text, never as text on white |
+
+- Fonts: Nunito Sans (Avenir stand-in) for everything; Crimson Pro italic (Minion stand-in) only for "The hard part" notes.
+- Logo: approved files only (Employee Resources > Marketing and Branding). Never recolour or stretch; clear space = height of "SCHOOL"; min 0.375 in. Brand questions: marcomm@dawsonschool.org.
+
+## Scroll pieces: rules
+
+- Prototype to floor: about 0.9 screen of scroll per build; shop photo starts as a taped print, the finished exhibit rises behind it, the print docks bottom-left. Step buttons jump to each build. Reduced motion: no pin, each build shown finished. Phone: name, picture, notes inside one screen.
+- Gear train: meshing gears at true ratios; every centre on one grid (centre distance = module x (N1 + N2) / 2; module = grid / 6). Static under reduced motion.
+
+## Facts (from the 2026 article; keep wording accurate)
+
+- Busy Board: Colorado "C" with a baltic-birch mountainscape, peg-and-channel routes, doors and latches; animals behind doors at the elevations where they live. Cardboard prototype to an 8x8-foot wall. Hard part: stacked 4x8 plywood sheets, each cut to a different shape.
+- Bank Vault: wooden key across three pin knobs; LED pattern matched on capacitive-touch handprints; bilingual "You did it! / ¡Lo hiciste!" prize card. Hard part: key, pins and cams moving smoothly; acrylic guard against pinched fingers.
+- Make It Go!: redesigned 3D-printed cars, magnetic tops, ball-bearing wheels, swappable weighted riders; Arduino timer with three-lane start and finish gates. Hard part: coffin locks between track sections; sensor run worked across three meters only after switching to Cat6.
+- Gear Garden: 2x4-foot board with a grid of holes and CNC-cut, hand-painted spur gears. Hard part: one hole spacing that lets many gear sizes mesh.
+- None of the four was installed during the week; all are now on WOW's floor.
+
+## Sources
+
+- Photo and video sources: see the MakerEd Jam project doc "reference/makered-jam-2026-photo-and-video-sources.md"
+- Busy Board photos: Innovation and Technology Drive > I.C. Workshops > MakerEd Jam > MakerEd Jam 2026 > Busy Board
+- Shawn's footage: https://drive.google.com/drive/folders/1o3y-C43knL134rCdSGdJ8BXw8BtGxFI0
+
+## Open items
+
+- Gear Garden image (frame grab or phone photo), hero loop, film on YouTube, logo files
+- 2027 pricing, what's included, cancellation policy and date, public contact
+- Media releases for faces and children before anything goes public

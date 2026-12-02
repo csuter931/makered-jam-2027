@@ -30,13 +30,13 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| Dawson Blue (PMS 286) | #0033A0 | gear band, figures, links |
+| Dawson Blue (PMS 286) | #0033A0 | closing Register band, figures, links |
 | Royal Blue (PMS 281) | #00205B | hero overlay, work section, footer |
-| Carolina Blue (PMS 542) | #7BB0D4 | gears, "finished" labels, focus rings |
+| Carolina Blue (PMS 542) | #7BB0D4 | "finished" labels, focus rings |
 | White | #FFFFFF | page ground |
 | Alabaster (PMS 7527) | #EDEAE0 | Join us band, tape labels |
-| Light Sea Green (PMS 326) | #22ACA3 | gears only |
-| Atomic Orange (PMS 157) | #FF9966 | Register buttons, drive gear, progress; always behind navy text, never as text on white |
+| Light Sea Green (PMS 326) | #22ACA3 | not used yet |
+| Atomic Orange (PMS 157) | #FF9966 | Register buttons, early-bird price card, progress bars; always behind navy text, never as text on white |
 
 - Fonts: Nunito Sans (Avenir stand-in) for everything; Crimson Pro italic (Minion stand-in) only for "The hard part" notes.
 - Logo: approved files only. In use: img/dawson-logo-reversed.png = DAWSON_School Logos_RGB_Final_RVSD.png from Brand Guidelines > Logos > Dawson School Logos_Full (trimmed, not altered). Never recolour or stretch; clear space = height of "SCHOOL"; min 0.375 in. Brand questions: marcomm@dawsonschool.org.

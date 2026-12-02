@@ -22,7 +22,8 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - Static HTML, CSS and JS, no build step. GitHub Pages serves the main branch root.
 - Fresh 2027 look, inside Dawson brand standards.
 - The work carries the page: Shawn Hymel's film and the event photos. Lean text, no day-by-day timeline, no facilitator bios, no long FAQ.
-- Two scroll pieces only: the pinned "From prototype to the floor" section and the gear-train divider. Everything else scrolls normally.
+- One scroll piece: the pinned "From prototype to the floor" section. Everything else scrolls normally. (The gear-train divider was cut after review: decoration that said nothing.)
+- Page order: hero, intro, Join us (prices first), the work, install day strip, closing Register band, footer.
 - Hero: muted 10 s loop of the CNC router cutting Busy Board route channels (media/cnc-loop.mp4 + .webm, from IMG_1913.MOV in the Busy Board folder). Hidden under reduced motion; poster frame shows instead.
 
 ## Brand (Dawson Brand Manual Quick Reference Guide, 2023)
@@ -43,7 +44,6 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 ## Scroll pieces: rules
 
 - Prototype to floor: about 0.9 screen of scroll per build; shop photo starts as a taped print, the finished exhibit rises behind it, the print docks bottom-left. Step buttons jump to each build. Reduced motion: no pin, each build shown finished. Phone: name, picture, notes inside one screen.
-- Gear train: meshing gears at true ratios; every centre on one grid (centre distance = module x (N1 + N2) / 2; module = grid / 6). Static under reduced motion.
 
 ## Facts (from the 2026 article; keep wording accurate)
 
@@ -57,7 +57,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 - Photo and video sources: see the MakerEd Jam project doc "reference/makered-jam-2026-photo-and-video-sources.md"
 - Busy Board photos: Innovation and Technology Drive > I.C. Workshops > MakerEd Jam > MakerEd Jam 2026 > Busy Board
-- Photo strip (img/busy/01–08) comes from that folder: IMG_1894, IMG_1910, 4DD4FFE3, IMG_1923, IMG_9748, IMG_1918, IMG_1935, IMG_1941
+- Install day photos (August 4, 2026) came from a separate MakerEd Jam 2026 folder Chris shared from his laptop. Used: intro 8E1D6801; Make It Go! finished 9B884271; strip D07BFF82, 200684AF, 140C6E42, B70CEFDA, 483E20A6, 7700F1B1. Several shots in that set show museum visitors' children; those are deliberately not used.
 - Shawn's footage: https://drive.google.com/drive/folders/1o3y-C43knL134rCdSGdJ8BXw8BtGxFI0
 
 ## Open items

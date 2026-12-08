@@ -38,14 +38,14 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 | Light Sea Green (PMS 326) | #22ACA3 | not used yet |
 | Atomic Orange (PMS 157) | #FF9966 | Register buttons, early-bird price card, progress bars; always behind navy text, never as text on white |
 
-- Fonts: Nunito Sans (Avenir stand-in) for everything; Crimson Pro italic (Minion stand-in) only for "The hard part" notes.
+- Fonts: Nunito Sans (Avenir stand-in) for everything. (Crimson Pro italic was used for "The hard part" notes; both were dropped in December.)
 - Logo: approved files only. In use: img/dawson-logo-reversed.png = DAWSON_School Logos_RGB_Final_RVSD.png from Brand Guidelines > Logos > Dawson School Logos_Full (trimmed, not altered). Never recolour or stretch; clear space = height of "SCHOOL"; min 0.375 in. Brand questions: marcomm@dawsonschool.org.
 
 ## Scroll pieces: rules
 
-- Prototype to floor: one screen of scroll per build. Two to three in-process photos land one at a time as taped prints, then the finished exhibit rises behind them and the prints dock as a small fan bottom-left. The stage fills the screen height (no letterboxing). Laptop: a numbered list of the build's stages sits at the foot of the text column and tracks the scroll; phone and tablet show the current stage as a chip next to the name. Step buttons jump to each finished build. Reduced motion: no pin, each build shown finished with its prints docked. Phone: name, picture, notes inside one screen.
+- Prototype to floor: one screen of scroll per build. Two to three in-process photos land one at a time as taped prints, then the finished exhibit rises behind them and the prints dock as a small fan bottom-left. The stage fills the screen height (no letterboxing). Laptop: a numbered list of the build's stages sits at the foot of the text column and tracks the scroll; phone and tablet show the current stage as a chip next to the name. Step buttons jump to each finished build. Each build shows its name and one or two sentences, no "hard part" note. Motion: print sizes are set once per resize and each frame changes only transforms and opacity; the scroll position is eased toward its target (about a 140 ms time constant) so wheel clicks glide instead of jumping. Reduced motion: no pin, each build shown finished with its prints docked. Phone: name, picture, notes inside one screen.
 
-## Facts (from the 2026 article; keep wording accurate)
+## Facts (from the 2026 article; keep wording accurate. The hard parts are kept here for reference, not shown on the page)
 
 - Busy Board: Colorado "C" with a baltic-birch mountainscape, peg-and-channel routes, doors and latches; animals behind doors at the elevations where they live. Cardboard prototype to an 8x8-foot wall. Hard part: stacked 4x8 plywood sheets, each cut to a different shape.
 - Bank Vault: wooden key across three pin knobs; LED pattern matched on capacitive-touch handprints; bilingual "You did it! / ¡Lo hiciste!" prize card. Hard part: key, pins and cams moving smoothly; acrylic guard against pinched fingers.

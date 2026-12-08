@@ -35,8 +35,8 @@ a{color:inherit}
 
 /* Hero */
 .hero{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-end;color:#fff;background:var(--royal)}
-.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero>img{object-position:50% 42%}
+.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.hero>img{display:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,32,91,.6) 0,rgba(0,32,91,.12) 24%,rgba(0,32,91,.4) 56%,rgba(0,32,91,.95) 100%)}
 .hero .inner{position:relative;z-index:1;width:100%;padding-block:130px clamp(40px,6vw,76px)}
 .hero h1{color:#fff;font-size:clamp(52px,9vw,116px);font-weight:900}
@@ -47,7 +47,8 @@ a{color:inherit}
 .vidctl{position:absolute;z-index:2;right:max(5vw,16px,env(safe-area-inset-right,0px));top:calc(100px + env(safe-area-inset-top,0px));width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,32,91,.55);color:#fff;cursor:pointer}
 .vidctl:hover{background:rgba(0,32,91,.85)}
 .vidctl svg{width:20px;height:20px;fill:currentColor}
-@media(prefers-reduced-motion:reduce){.hero>video,.vidctl{display:none}}
+.vidctl svg[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.hero>video,.vidctl{display:none}.hero>img{display:block}}
 
 /* Intro */
 .intro{padding-block:clamp(56px,8vw,112px)}
@@ -106,12 +107,15 @@ a{color:inherit}
 .trail li.on::before{background:var(--alabaster);color:#413C38;box-shadow:none}
 .trail li.fin.on::before{background:var(--carolina);color:#00205B}
 .stage{grid-area:stage;position:relative;width:100%;height:100%;overflow:hidden;border-radius:12px;background-color:#0b2b6e;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
-.reveal{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,100%,0);will-change:transform}
-.after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(0,-100%,0);will-change:transform}
+.reveal{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,100%,0);transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
+.after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(0,-100%,0) scale(1.06);transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
+.build.fin .reveal,.build.fin .after{transform:none}
 .after.contain{object-fit:contain;padding:5% 4% 9%}
-.print{position:absolute;left:0;top:0;margin:0;padding:8px;background:#fff;border-radius:3px;box-shadow:0 8px 22px rgba(0,10,40,.45);transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+.print{position:absolute;left:0;top:0;margin:0;padding:8px;background:#fff;border-radius:3px;box-shadow:0 8px 22px rgba(0,10,40,.45);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,.8,.24,1);will-change:transform;backface-visibility:hidden}
 .print img{display:block;width:100%;height:100%;object-fit:cover}
-.tape{position:absolute;left:50%;top:-11px;transform:translateX(-50%) rotate(-2deg);padding:3px 12px;background:rgba(237,234,224,.95);color:#413C38;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.15);will-change:opacity}
+.tape{position:absolute;left:50%;top:-11px;transform:translateX(-50%) rotate(-2deg);padding:3px 12px;background:rgba(237,234,224,.95);color:#413C38;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:opacity .35s;will-change:opacity}
+.build.fin .tape{opacity:0}
+.nt .print,.nt .reveal,.nt .after,.nt .tape,.static .print,.static .reveal,.static .after{transition:none!important}
 .static .pin{height:auto}
 .static .sticky{position:static;height:auto;display:block;padding-block:8px 24px}
 .static .steps{display:none}

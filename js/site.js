@@ -3,26 +3,21 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const f2 = v => v.toFixed(2);
 const f4 = v => v.toFixed(4);
-const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const L = (a, c, e) => a + (c - a) * e;
 
 /* Pinned prototype-to-floor section.
-   Each build: shop photos land one by one as taped prints, then the finished
-   exhibit rises behind them and the prints dock as a fan in the corner.
-   Smoothness: sizes are set once per resize; each frame only changes
-   transforms and opacity, and the scroll position is eased toward its
-   target so wheel clicks glide instead of jumping. */
+   Scrolling picks a stage for each build (which shop photos are down, or the
+   finished exhibit); CSS transitions play each change over about a second,
+   so the motion runs at the same easy pace however fast you scroll.
+   Sizes are set once per resize; changes touch only transforms. */
 const work = document.getElementById('work');
 const pin = document.getElementById('pin');
 const builds = [...pin.querySelectorAll('.build')].map(el => ({
   el,
   stage: el.querySelector('.stage'),
-  reveal: el.querySelector('.reveal'),
-  after: el.querySelector('.after'),
-  prints: [...el.querySelectorAll('.print')].map(p => ({ el: p, tape: p.querySelector('.tape'), ar: +p.dataset.ar })),
+  prints: [...el.querySelectorAll('.print')].map(p => ({ el: p, ar: +p.dataset.ar })),
   trail: [...el.querySelectorAll('.trail li')],
   state: el.querySelector('.state'),
-  idx: -1, lastT: -1, W: 0, H: 0
+  k: -1, W: 0, H: 0
 }));
 const steps = [...pin.querySelectorAll('.step')];
 const n = builds.length;
@@ -31,23 +26,19 @@ pin.style.setProperty('--n', n);
 
 const ROT_BIG = [-2.5, 2, -1.5, 2.5], ROT_DOCK = [-4, 3, -2, 4];
 
-/* Timing inside one build, t in 0..1: print 0 is already down, the others
-   arrive one after another, then the finished photo takes over. */
-function timing(m, t) {
-  const a = [1], k = m - 1;
-  if (k > 0) {
-    const dur = Math.min(.24, (.46 - .04 * (k - 1)) / k);
-    for (let j = 1; j < m; j++) { const s = .04 + (j - 1) * (dur + .04); a.push(ss(s, s + dur, t)); }
-    const e0 = .04 + k * (dur + .04) + .02;
-    return { a, e: ss(e0, e0 + .3, t) };
-  }
-  return { a, e: ss(.25, .6, t) };
+/* Stage k for a build with m prints at progress t (0..1):
+   0..m-1 = that many extra prints down, m = finished.
+   The finished photo gets the last ~30% of the build's scroll. */
+function stageAt(m, t) {
+  let k = 0;
+  for (let j = 1; j <= m; j++) if (t >= (m > 1 ? j * .7 / m : .5)) k = j;
+  return k;
 }
 
-/* Sizes and the two resting positions (big, docked) for every print. */
+/* Sizes and the three positions (off-stage, big, docked) for every print. */
 function layout(b) {
   const W = b.stage.clientWidth, H = b.stage.clientHeight, m = b.prints.length;
-  b.W = W; b.H = H; b.lastT = -1;
+  b.W = W; b.H = H;
   if (!W || !H) return;
   const small = W < 560;
   const BW = W * (small ? .8 : .6), BH = H * (small ? .66 : .7);
@@ -61,42 +52,38 @@ function layout(b) {
     let bw = BW, bh = bw / q.ar;
     if (bh > BH) { bh = BH; bw = bh * q.ar; }
     const off = j - (m - 1) / 2;
-    q.bw = bw; q.bh = bh;
-    q.cx = W / 2 + off * dx; q.cy = H / 2 + off * dy;
+    const x = W / 2 + off * dx - bw / 2, y = H / 2 + off * dy - bh / 2;
     const sh = DH, sw = sh * q.ar;
-    q.dcx = dockLeft + sw / 2; q.dcy = H - 14 - sh / 2 - (j % 2 ? 8 : 0);
-    q.ds = sh / bh;
+    const s = sh / bh;
+    const dcx = dockLeft + sw / 2, dcy = H - 14 - sh / 2 - (j % 2 ? 8 : 0);
     dockLeft += sw * .5;
+    const rb = ROT_BIG[j % 4], rd = ROT_DOCK[j % 4];
+    q.big = `translate3d(${f2(x)}px,${f2(y)}px,0) rotate(${rb}deg)`;
+    q.off = `translate3d(${f2(x)}px,${f2(y + H * 1.05)}px,0) rotate(${rb + 8}deg)`;
+    q.dock = `translate3d(${f2(dcx - bw / 2)}px,${f2(dcy - bh / 2)}px,0) rotate(${rd}deg) scale(${f4(s)})`;
     q.el.style.width = f2(bw) + 'px';
     q.el.style.height = f2(bh) + 'px';
     q.el.style.padding = f2(Math.max(6, Math.min(10, bw * .02))) + 'px';
   });
 }
 
-function place(b, a, e) {
-  const H = b.H;
-  b.reveal.style.transform = `translate3d(0,${f2((1 - e) * 100)}%,0)`;
-  b.after.style.transform = `translate3d(0,${f2((e - 1) * 100)}%,0) scale(${f4(1.06 - e * .06)})`;
+function show(b, k) {
+  const m = b.prints.length, fin = k === m;
+  b.el.classList.toggle('fin', fin);
   b.prints.forEach((q, j) => {
-    const s = L(1, q.ds, e);
-    const x = L(q.cx, q.dcx, e) - q.bw / 2;
-    const y = L(q.cy, q.dcy, e) - q.bh / 2 + (1 - a[j]) * H * 1.02;
-    const r = L(ROT_BIG[j % 4], ROT_DOCK[j % 4], e) + (1 - a[j]) * 8;
-    q.el.style.transform = `translate3d(${f2(x)}px,${f2(y)}px,0) rotate(${f2(r)}deg) scale(${f4(s)})`;
-    q.el.style.visibility = a[j] > .001 ? 'visible' : 'hidden';
-    if (q.tape) q.tape.style.opacity = f2(1 - ss(0, .5, e));
+    q.el.style.transitionDelay = fin ? (j * .07).toFixed(2) + 's' : '0s';
+    q.el.style.transform = fin ? q.dock : j <= k ? q.big : q.off;
   });
+  b.trail.forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('seen', i < k); });
+  if (b.state && b.trail[k]) { b.state.textContent = b.trail[k].textContent; b.state.classList.toggle('fin', fin); }
 }
 
-function mark(b, a, e) {
-  const m = b.prints.length;
-  let idx = 0;
-  a.forEach((v, j) => { if (v > .5) idx = j; });
-  if (e > .5) idx = m;
-  if (idx === b.idx) return;
-  b.idx = idx;
-  b.trail.forEach((li, k) => { li.classList.toggle('on', k === idx); li.classList.toggle('seen', k < idx); });
-  if (b.state && b.trail[idx]) { b.state.textContent = b.trail[idx].textContent; b.state.classList.toggle('fin', idx === m); }
+/* Jump straight to a stage with no animation (first paint, resize). */
+function snap(b, k) {
+  b.el.classList.add('nt');
+  show(b, k);
+  b.el.offsetWidth;
+  requestAnimationFrame(() => b.el.classList.remove('nt'));
 }
 
 function setActive(i) {
@@ -106,43 +93,24 @@ function setActive(i) {
   steps.forEach((s, k) => { s.classList.toggle('on', k === i); if (k === i) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
 }
 
-function render(b, t) {
-  if (!b.W) layout(b);
-  if (t === b.lastT || !b.W) return;
-  b.lastT = t;
-  const { a, e } = timing(b.prints.length, t);
-  place(b, a, e);
-  mark(b, a, e);
-}
-
-function draw(p) {
-  const x = p * n, i = Math.min(n - 1, Math.floor(x)), t = Math.min(1, x - i);
-  setActive(i);
-  builds.forEach((b, k) => render(b, k < i ? 1 : k > i ? 0 : t));
-  steps.forEach((s, k) => s.style.setProperty('--f', k < i ? 1 : k > i ? 0 : f4(Math.min(1, t / .9))));
-}
-
-/* Eased scroll progress */
-let target = 0, shown = 0, raf = 0, last = 0, span = 1;
+let span = 1;
 const measure = () => { span = Math.max(1, pin.offsetHeight - innerHeight); };
-const read = () => {
-  const r = pin.getBoundingClientRect();
-  return { p: Math.min(1, Math.max(0, -r.top / span)), away: r.bottom < -innerHeight || r.top > innerHeight * 2 };
-};
-function frame(now) {
-  raf = 0;
-  const dt = last ? Math.min(50, now - last) : 16;
-  last = now;
-  shown += (target - shown) * (1 - Math.exp(-dt / 140));
-  if (Math.abs(target - shown) * span < .5) shown = target;
-  draw(shown);
-  if (shown !== target) raf = requestAnimationFrame(frame); else last = 0;
+function progress() {
+  const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / span));
+  const x = p * n, i = Math.min(n - 1, Math.floor(x)), t = Math.min(1, x - i);
+  return { i, t };
 }
-function onScroll() {
-  const r = read();
-  target = r.p;
-  if (r.away) { shown = target; }
-  if (!raf) raf = requestAnimationFrame(frame);
+function update(instant) {
+  if (reduce) { builds.forEach(b => { if (b.k !== b.prints.length) { b.k = b.prints.length; snap(b, b.k); } }); return; }
+  const { i, t } = progress();
+  setActive(i);
+  builds.forEach((b, k) => {
+    const target = k < i ? b.prints.length : k > i ? 0 : stageAt(b.prints.length, t);
+    if (target === b.k && !instant) return;
+    b.k = target;
+    if (instant) snap(b, target); else show(b, target);
+  });
+  steps.forEach((s, k) => s.style.setProperty('--f', k < i ? 1 : k > i ? 0 : f4(Math.min(1, t / .9))));
 }
 
 steps.forEach((s, k) => s.addEventListener('click', () => {
@@ -150,19 +118,20 @@ steps.forEach((s, k) => s.addEventListener('click', () => {
   window.scrollTo({ top: top + span * (k + .9) / n, behavior: 'smooth' });
 }));
 
-if (reduce) {
-  work.classList.add('static');
-} else {
-  window.addEventListener('scroll', onScroll, { passive: true });
-}
+if (reduce) work.classList.add('static');
+let queued = false;
+window.addEventListener('scroll', () => {
+  if (queued || reduce) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; update(false); });
+}, { passive: true });
+window.addEventListener('resize', measure, { passive: true });
 function relayout() {
   builds.forEach(layout);
-  if (reduce) { builds.forEach(b => render(b, 1)); return; }
   measure();
-  target = shown = read().p;
-  draw(shown);
+  builds.forEach(b => { b.k = -1; });
+  update(true);
 }
-window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
 const ro = new ResizeObserver(() => requestAnimationFrame(relayout));
 ro.observe(pin);
 builds.forEach(b => ro.observe(b.stage));

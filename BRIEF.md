@@ -24,7 +24,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - The work carries the page: Shawn Hymel's film and the event photos. Lean text, no day-by-day timeline, no facilitator bios, no long FAQ.
 - One scroll piece: the pinned "From prototype to the floor" section, four builds (Busy Board, Bank Vault, Make It Go!, Gear Garden). Everything else scrolls normally. (The gear-train divider was cut after review: decoration that said nothing. The install-day photo strip was cut in December: the builds section already shows that story.)
 - Page order: hero, intro, Join us (prices first), the work, closing Register band, footer.
-- Hero: muted 10 s loop of the CNC router cutting Busy Board route channels (media/cnc-loop.mp4 + .webm, from IMG_1913.MOV in the Busy Board folder). Hidden under reduced motion; poster frame shows instead.
+- Hero: muted 13.6 s loop of the CNC router cutting Busy Board route channels (media/cnc-loop.mp4 + .webm, from IMG_1913.MOV in the Busy Board folder: the calmest stretch, 9–16.6 s, cropped 1080×608 at y=300 of the portrait frame, played at half speed with frame interpolation, desaturated, seamless crossfade at the loop point). Shown at 60% opacity over Royal Blue so it reads as texture, not motion. Hidden under reduced motion; poster frame shows instead.
 
 ## Brand (Dawson Brand Manual Quick Reference Guide, 2023)
 
@@ -43,7 +43,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 ## Scroll pieces: rules
 
-- Prototype to floor: one screen of scroll per build. Two to three in-process photos land one at a time as taped prints, then the finished exhibit rises behind them and the prints dock as a small fan bottom-left. The stage fills the screen height (no letterboxing). Laptop: a numbered list of the build's stages sits at the foot of the text column and tracks the scroll; phone and tablet show the current stage as a chip next to the name. Step buttons jump to each finished build. Each build shows its name and one or two sentences, no "hard part" note. Motion: print sizes are set once per resize and each frame changes only transforms and opacity; the scroll position is eased toward its target (about a 140 ms time constant) so wheel clicks glide instead of jumping. Reduced motion: no pin, each build shown finished with its prints docked. Phone: name, picture, notes inside one screen.
+- Prototype to floor: one screen of scroll per build. Two to three in-process photos land one at a time as taped prints, then the finished exhibit rises behind them and the prints dock as a small fan bottom-left. The stage fills the screen height (no letterboxing). Laptop: a numbered list of the build's stages sits at the foot of the text column and tracks the scroll; phone and tablet show the current stage as a chip next to the name. Step buttons jump to each finished build. Each build shows its name and one or two sentences, no "hard part" note. Motion is scroll-triggered, not scroll-scrubbed: scrolling only picks the stage (which prints are down, or finished), and CSS transitions play each change at a fixed pace (prints 0.9 s, reveal 1 s, docking staggered 70 ms), so fast scrolling never makes it rush. Print sizes are set once per resize; changes touch only transforms. Reduced motion: no pin, each build shown finished with its prints docked. Phone: name, picture, notes inside one screen.
 
 ## Facts (from the 2026 article; keep wording accurate. The hard parts are kept here for reference, not shown on the page)
 

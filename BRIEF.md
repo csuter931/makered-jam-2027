@@ -22,8 +22,8 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - Static HTML, CSS and JS, no build step. GitHub Pages serves the main branch root.
 - Fresh 2027 look, inside Dawson brand standards.
 - The work carries the page: Shawn Hymel's film and the event photos. Lean text, no day-by-day timeline, no facilitator bios, no long FAQ.
-- One scroll piece: the pinned "From prototype to the floor" section. Everything else scrolls normally. (The gear-train divider was cut after review: decoration that said nothing.)
-- Page order: hero, intro, Join us (prices first), the work, install day strip, closing Register band, footer.
+- One scroll piece: the pinned "From prototype to the floor" section, four builds (Busy Board, Bank Vault, Make It Go!, Gear Garden). Everything else scrolls normally. (The gear-train divider was cut after review: decoration that said nothing. The install-day photo strip was cut in December: the builds section already shows that story.)
+- Page order: hero, intro, Join us (prices first), the work, closing Register band, footer.
 - Hero: muted 10 s loop of the CNC router cutting Busy Board route channels (media/cnc-loop.mp4 + .webm, from IMG_1913.MOV in the Busy Board folder). Hidden under reduced motion; poster frame shows instead.
 
 ## Brand (Dawson Brand Manual Quick Reference Guide, 2023)
@@ -43,7 +43,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 ## Scroll pieces: rules
 
-- Prototype to floor: about 0.9 screen of scroll per build; shop photo starts as a taped print, the finished exhibit rises behind it, the print docks bottom-left. Step buttons jump to each build. Reduced motion: no pin, each build shown finished. Phone: name, picture, notes inside one screen.
+- Prototype to floor: one screen of scroll per build. Two to three in-process photos land one at a time as taped prints, then the finished exhibit rises behind them and the prints dock as a small fan bottom-left. The stage fills the screen height (no letterboxing). Laptop: a numbered list of the build's stages sits at the foot of the text column and tracks the scroll; phone and tablet show the current stage as a chip next to the name. Step buttons jump to each finished build. Reduced motion: no pin, each build shown finished with its prints docked. Phone: name, picture, notes inside one screen.
 
 ## Facts (from the 2026 article; keep wording accurate)
 
@@ -57,12 +57,14 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 - Photo and video sources: see the MakerEd Jam project doc "reference/makered-jam-2026-photo-and-video-sources.md"
 - Busy Board photos: Innovation and Technology Drive > I.C. Workshops > MakerEd Jam > MakerEd Jam 2026 > Busy Board
-- Install day photos (August 4, 2026) came from a separate MakerEd Jam 2026 folder Chris shared from his laptop. Used: intro 8E1D6801; Make It Go! finished 9B884271; strip D07BFF82, 200684AF, 140C6E42, B70CEFDA, 483E20A6, 7700F1B1. Several shots in that set show museum visitors' children; those are deliberately not used.
+- Install day photos (August 4, 2026) came from a separate MakerEd Jam 2026 folder Chris shared from his laptop. Used: intro 8E1D6801; Make It Go! finished 9B884271. (The install-day strip that used six more was removed in December.) Several shots in that set show museum visitors' children; those are deliberately not used.
 - Shawn's footage: https://drive.google.com/drive/folders/1o3y-C43knL134rCdSGdJ8BXw8BtGxFI0
+- In-process prints (img/process/, December 2026): Busy Board scale model IMG_1923 and routes-and-doors IMG_1941 (Busy Board folder); Bank Vault cut file rendered from "Key, cams and handles.svg" (MakerEd Jam 2026 > Bank Vault) and the prize door (article photo 07); Make It Go! new car from IMG_3836.MOV (Shawn's footage > archive) and start-gate wiring from "make it go - installing 1.MOV"; Gear Garden cut file rendered from "full gear project components.dxf" (MakerEd Jam 2026 > Gear Garden).
+- Gear Garden "after" image (img/gear-garden-render.webp) is an illustration, not a photo: drawn from the team's cut files with the real gear shapes and hole grid, gears placed so they truly mesh (medium and small on neighbouring holes, large pairs two holes apart). Colours follow the painted gears seen in install-day photo AB057FDA. Labelled "How it fits together" and described as an illustration in its alt text.
 
 ## Open items
 
-- Gear Garden image (frame grab or phone photo); film on YouTube; Shawn's footage may replace the CNC hero loop
+- Gear Garden photo: replace the render with a real photo or a frame from Shawn's Gear Garden b-roll (all clips are over the Drive connector's 10 MB download limit, so Chris needs to attach one). Film on YouTube; Shawn's footage may replace the CNC hero loop
 - Credit or permission: the Busy Board installed photo (img/busy-board-installed.jpg) matches an image from Jack Solomon's Unrulr post
 - Media releases (last step): all 2026 participants signed waivers; the child in the article photos has a parent's release. Check any new photos against that.
-- Enable GitHub Pages (Settings > Pages > Deploy from branch > main, root) after the first push
+- GitHub Pages: Chris is turning it on (Settings > Pages > Deploy from branch > main, root); live URL will be https://csuter931.github.io/makered-jam-2027/

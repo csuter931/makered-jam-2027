@@ -23,7 +23,8 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - Fresh 2027 look, inside Dawson brand standards.
 - The work carries the page: Shawn Hymel's film and the event photos. Lean text, no day-by-day timeline, no facilitator bios, no long FAQ.
 - One scroll piece: the pinned "From prototype to the floor" section, four builds (Busy Board, Bank Vault, Make It Go!, Gear Garden). Everything else scrolls normally. (The gear-train divider was cut after review: decoration that said nothing. The install-day photo strip was cut in December: the builds section already shows that story.)
-- Page order: hero, intro, Join us (prices first), the work, closing Register band, footer.
+- Page order: hero, intro, Join us (prices first), the work, What to expect, closing Register band, footer.
+- What to expect (added December 9, adapted from the 2026 site's section of the same name): three photo cards (a real client brief, teams built around ideas, build-test-repeat with facilitators as design and production partners) plus a short "In Dawson's makerspace" equipment list copied from the 2026 site. The 2026 "Individual exploration" card was dropped: it doesn't fit the client model. Card copy describes how the 2026 week ran; confirm 2027 runs the same way.
 - Hero: muted 13.6 s loop of the CNC router cutting Busy Board route channels (media/cnc-loop.mp4 + .webm, from IMG_1913.MOV in the Busy Board folder: the calmest stretch, 9–16.6 s, cropped 1080×608 at y=300 of the portrait frame, played at half speed with frame interpolation, desaturated, seamless crossfade at the loop point). Shown at 60% opacity over Royal Blue so it reads as texture, not motion. Hidden under reduced motion; poster frame shows instead.
 
 ## Brand (Dawson Brand Manual Quick Reference Guide, 2023)
@@ -60,11 +61,11 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - Install day photos (August 4, 2026) came from a separate MakerEd Jam 2026 folder Chris shared from his laptop. Used: intro 8E1D6801; Make It Go! finished 9B884271. (The install-day strip that used six more was removed in December.) Several shots in that set show museum visitors' children; those are deliberately not used.
 - Shawn's footage: https://drive.google.com/drive/folders/1o3y-C43knL134rCdSGdJ8BXw8BtGxFI0
 - In-process prints (img/process/, December 2026): Busy Board scale model IMG_1923 and routes-and-doors IMG_1941 (Busy Board folder); Bank Vault cut file rendered from "Key, cams and handles.svg" (MakerEd Jam 2026 > Bank Vault) and the prize door (article photo 07); Make It Go! new car from IMG_3836.MOV (Shawn's footage > archive) and start-gate wiring from "make it go - installing 1.MOV"; Gear Garden cut file rendered from "full gear project components.dxf" (MakerEd Jam 2026 > Gear Garden).
-- Gear Garden "after" image (img/gear-garden-render.webp) is an illustration, not a photo: drawn from the team's cut files with the real gear shapes and hole grid, gears placed so they truly mesh (medium and small on neighbouring holes, large pairs two holes apart). Colours follow the painted gears seen in install-day photo AB057FDA. Labelled "How it fits together" and described as an illustration in its alt text.
+- Gear Garden stills (December 9) are frames from Shawn's b-roll, which Chris downloaded to his laptop (Downloads > Gear Garden-20261209T173803Z-1-001 > Gear Garden): first prototype = "prototyping 1.MOV" at 7.0 s; testing the spacing = "making 1.MOV" at 8.0 s; painting = "making 4.MOV" at 12.5 s; finished gears = "making 5.MOV" at 8.5 s. Card photo of the team with Josie = "talking to josie 3.MOV" at 8.7 s. Contact sheets and full frames are in that folder's _website-stills subfolder. (The earlier cut-file print and drawn illustration were removed.)
 
 ## Open items
 
-- Gear Garden photo: replace the render with a real photo or a frame from Shawn's Gear Garden b-roll (all clips are over the Drive connector's 10 MB download limit, so Chris needs to attach one). Film on YouTube; Shawn's footage may replace the CNC hero loop
+- Gear Garden: no photo of it installed at the WOW yet; the build ends on the painted gears ("Ready for the WOW"). Swap in a floor photo if one turns up. Film on YouTube; Shawn's footage may replace the CNC hero loop
 - Credit or permission: the Busy Board installed photo (img/busy-board-installed.jpg) matches an image from Jack Solomon's Unrulr post
 - Media releases (last step): all 2026 participants signed waivers; the child in the article photos has a parent's release. Check any new photos against that.
 - GitHub Pages: Chris is turning it on (Settings > Pages > Deploy from branch > main, root); live URL will be https://csuter931.github.io/makered-jam-2027/

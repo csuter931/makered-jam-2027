@@ -24,7 +24,7 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - The work carries the page: Shawn Hymel's film and the event photos. Lean text, no day-by-day timeline, no facilitator bios, no long FAQ.
 - One scroll piece: the pinned "What we built in 2026" section (retitled December 9 from "From prototype to the floor" so it reads as last year's projects), four builds (Busy Board, Bank Vault, Make It Go!, Gear Garden). Everything else scrolls normally. (The gear-train divider was cut after review: decoration that said nothing. The install-day photo strip was cut in December: the builds section already shows that story.)
 - Page order: hero, intro, Join us (prices first), What to expect, the work, closing Register band, footer. (Chris, December 9: What to expect matters more than last year's work, so it sits above it; the work stays at the bottom for anyone who wants to dig in, just before the closing early-bird reminder.)
-- What to expect (added December 9, adapted from the 2026 site's section of the same name): three photo cards (a real client brief, teams built around ideas, build-test-repeat with facilitators as design and production partners) plus a short "In Dawson's makerspace" equipment list copied from the 2026 site. The 2026 "Individual exploration" card was dropped: it doesn't fit the client model. Card copy describes how the 2026 week ran; confirm 2027 runs the same way. Chris trimmed it on December 9 (no 2026 constraint list; teams card shortened to one sentence).
+- What to expect (added December 9, adapted from the 2026 site's section of the same name): three photo cards (a real client brief, teams built around ideas, build-test-repeat with facilitators as design and production partners) plus a short "In Dawson's makerspace" equipment list copied from the 2026 site. The 2026 "Individual exploration" card was dropped: it doesn't fit the client model. Card copy describes how the 2026 week ran; Chris confirmed on December 9 that it fits 2027. Chris trimmed it on December 9 (no 2026 constraint list; teams card shortened to one sentence).
 - Hero: muted 13.6 s loop of the CNC router cutting Busy Board route channels (media/cnc-loop.mp4 + .webm, from IMG_1913.MOV in the Busy Board folder: the calmest stretch, 9–16.6 s, cropped 1080×608 at y=300 of the portrait frame, played at half speed with frame interpolation, desaturated, seamless crossfade at the loop point). Shown at 60% opacity over Royal Blue so it reads as texture, not motion. Hidden under reduced motion; poster frame shows instead.
 
 ## Brand (Dawson Brand Manual Quick Reference Guide, 2023)
@@ -71,7 +71,8 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 ## Open items
 
+- December 9: Chris sent this version to a colleague for feedback. Busy Board photo credit and the What to expect copy are closed (Chris, December 9).
+
 - Gear Garden: no photo of it installed at the WOW yet; the build ends on the painted gears ("Ready for the WOW"). Swap in a floor photo if one turns up. Film on YouTube; Shawn's footage may replace the CNC hero loop
-- Credit or permission: the Busy Board installed photo (img/busy-board-installed.jpg) matches an image from Jack Solomon's Unrulr post
 - Media releases (last step): all 2026 participants signed waivers; the child in the article photos has a parent's release. Check any new photos against that.
 - Live at https://csuter931.github.io/makered-jam-2027/ (GitHub Pages, main branch root). "Draft preview" label removed December 9.

@@ -154,8 +154,9 @@ if (loop && vidctl) {
   const sync = () => {
     const paused = loop.paused;
     vidctl.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-    vidctl.querySelector('.i-pause').hidden = paused;
-    vidctl.querySelector('.i-play').hidden = !paused;
+    // SVG elements have no .hidden property, so toggle the attribute itself
+    vidctl.querySelector('.i-pause').toggleAttribute('hidden', paused);
+    vidctl.querySelector('.i-play').toggleAttribute('hidden', !paused);
   };
   vidctl.addEventListener('click', () => { if (loop.paused) loop.play().catch(() => {}); else loop.pause(); });
   loop.addEventListener('play', sync);

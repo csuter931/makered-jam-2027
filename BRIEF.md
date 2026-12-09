@@ -46,6 +46,11 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 
 - Prototype to floor: one screen of scroll per build. Two to three in-process photos land one at a time as taped prints, then the finished exhibit rises behind them and the prints dock as a small fan bottom-left. The stage fills the screen height (no letterboxing). Laptop: a numbered list of the build's stages sits at the foot of the text column and tracks the scroll; phone and tablet show the current stage as a chip next to the name. Step buttons jump to each finished build. Each build shows its name and one or two sentences, no "hard part" note. Motion is scroll-triggered, not scroll-scrubbed: scrolling only picks the stage (which prints are down, or finished), and CSS transitions play each change at a fixed pace (prints 0.9 s, reveal 1 s, docking staggered 70 ms), so fast scrolling never makes it rush. Print sizes are set once per resize; changes touch only transforms. Reduced motion: no pin, each build shown finished with its prints docked. Phone: name, picture, notes inside one screen.
 
+## Link preview and icon (December 9)
+
+- Share image img/share.jpg (1200×630): reversed Dawson logo, "MakerEd Jam 2027", one line, dates and place on Royal Blue, beside the gear-painting still; orange rule along the bottom. No prices on it, so it doesn't go stale after early-bird. Open Graph and Twitter tags use absolute URLs on the github.io address; update them if the site moves to a custom domain.
+- Tab icon favicon.svg (+ favicon-32.png, apple-touch-icon.png): a white 12-tooth gear traced from the Gear Garden cut file on Dawson Blue. There's no academic icon mark in the brand files (only athletics); if marcomm has one, swap it in.
+
 ## Facts (from the 2026 article; keep wording accurate. The hard parts are kept here for reference, not shown on the page)
 
 - Busy Board: Colorado "C" with a baltic-birch mountainscape, peg-and-channel routes, doors and latches; animals behind doors at the elevations where they live. Cardboard prototype to an 8x8-foot wall. Hard part: stacked 4x8 plywood sheets, each cut to a different shape.
@@ -69,4 +74,4 @@ A single page that gets experienced maker educators to register for MakerEd Jam 
 - Gear Garden: no photo of it installed at the WOW yet; the build ends on the painted gears ("Ready for the WOW"). Swap in a floor photo if one turns up. Film on YouTube; Shawn's footage may replace the CNC hero loop
 - Credit or permission: the Busy Board installed photo (img/busy-board-installed.jpg) matches an image from Jack Solomon's Unrulr post
 - Media releases (last step): all 2026 participants signed waivers; the child in the article photos has a parent's release. Check any new photos against that.
-- GitHub Pages: Chris is turning it on (Settings > Pages > Deploy from branch > main, root); live URL will be https://csuter931.github.io/makered-jam-2027/
+- Live at https://csuter931.github.io/makered-jam-2027/ (GitHub Pages, main branch root). "Draft preview" label removed December 9.

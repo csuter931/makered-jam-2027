@@ -4,20 +4,27 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const f2 = v => v.toFixed(2);
 const f4 = v => v.toFixed(4);
 
-/* Pinned prototype-to-floor section.
-   Scrolling picks a stage for each build (which shop photos are down, or the
-   finished exhibit); CSS transitions play each change over about a second,
-   so the motion runs at the same easy pace however fast you scroll.
-   Sizes are set once per resize; changes touch only transforms. */
+/* Pinned "What we built in 2026" section.
+   Scrubbed: the scroll position drives every move continuously, so the
+   photos travel only as far as you scroll and stop when you stop.
+   Smooth: the shown position follows the real one on a soft spring
+   (settles in about 0.4 s), so a mouse-wheel click glides instead of jumping.
+   Not rushed: each build gets 1.7 screens of scroll; a print rises 40% of
+   the stage height while it fades in, and the finished exhibit wipes up as
+   the prints dock, so nothing moves much faster than the page itself.
+   Cheap: sizes are set once per resize; each frame touches only
+   transform and opacity, and only on the build in view. */
 const work = document.getElementById('work');
 const pin = document.getElementById('pin');
 const builds = [...pin.querySelectorAll('.build')].map(el => ({
   el,
   stage: el.querySelector('.stage'),
-  prints: [...el.querySelectorAll('.print')].map(p => ({ el: p, ar: +p.dataset.ar })),
+  reveal: el.querySelector('.reveal'),
+  after: el.querySelector('.after'),
+  prints: [...el.querySelectorAll('.print')].map(p => ({ el: p, tape: p.querySelector('.tape'), ar: +p.dataset.ar })),
   trail: [...el.querySelectorAll('.trail li')],
   state: el.querySelector('.state'),
-  k: -1, W: 0, H: 0
+  idx: -1, lastT: -1, W: 0, H: 0
 }));
 const steps = [...pin.querySelectorAll('.step')];
 const n = builds.length;
@@ -25,20 +32,32 @@ let cur = -1;
 pin.style.setProperty('--n', n);
 
 const ROT_BIG = [-2.5, 2, -1.5, 2.5], ROT_DOCK = [-4, 3, -2, 4];
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const lerp = (a, c, e) => a + (c - a) * e;
+const easeOut = x => Math.sin(Math.PI * x / 2);         // ease-out sine: prints arriving
+const easeInOut = x => (1 - Math.cos(Math.PI * x)) / 2; // ease-in-out sine: on-screen moves
 
-/* Stage k for a build with m prints at progress t (0..1):
-   0..m-1 = that many extra prints down, m = finished.
-   The finished photo gets the last ~30% of the build's scroll. */
-function stageAt(m, t) {
-  let k = 0;
-  for (let j = 1; j <= m; j++) if (t >= (m > 1 ? j * .7 / m : .5)) k = j;
-  return k;
+/* Timeline inside one build, t in 0..1.
+   0–.05 hold on the first print; the other prints arrive one after
+   another (overlapping a little) by .48; .52–.92 the prints dock while the
+   finished photo wipes up; .92–1 hold on the finished exhibit. */
+const ARRIVE_A = .05, ARRIVE_B = .48, DOCK_A = .52, DOCK_B = .92;
+function timing(m, t) {
+  const a = [1], k = m - 1;
+  if (k > 0) {
+    const overlap = .15, dur = (ARRIVE_B - ARRIVE_A) / (k - (k - 1) * overlap);
+    for (let j = 1; j < m; j++) {
+      const s = ARRIVE_A + (j - 1) * dur * (1 - overlap);
+      a.push(clamp01((t - s) / dur));
+    }
+  }
+  return { a, e: easeInOut(clamp01((t - DOCK_A) / (DOCK_B - DOCK_A))) };
 }
 
-/* Sizes and the three positions (off-stage, big, docked) for every print. */
+/* Sizes and the two resting positions (big, docked) for every print. */
 function layout(b) {
   const W = b.stage.clientWidth, H = b.stage.clientHeight, m = b.prints.length;
-  b.W = W; b.H = H;
+  b.W = W; b.H = H; b.lastT = -1;
   if (!W || !H) return;
   const small = W < 560;
   const BW = W * (small ? .8 : .6), BH = H * (small ? .66 : .7);
@@ -52,38 +71,45 @@ function layout(b) {
     let bw = BW, bh = bw / q.ar;
     if (bh > BH) { bh = BH; bw = bh * q.ar; }
     const off = j - (m - 1) / 2;
-    const x = W / 2 + off * dx - bw / 2, y = H / 2 + off * dy - bh / 2;
+    q.bw = bw; q.bh = bh;
+    q.cx = W / 2 + off * dx; q.cy = H / 2 + off * dy;
     const sh = DH, sw = sh * q.ar;
-    const s = sh / bh;
-    const dcx = dockLeft + sw / 2, dcy = H - 14 - sh / 2 - (j % 2 ? 8 : 0);
+    q.dcx = dockLeft + sw / 2; q.dcy = H - 14 - sh / 2 - (j % 2 ? 8 : 0);
+    q.ds = sh / bh;
     dockLeft += sw * .5;
-    const rb = ROT_BIG[j % 4], rd = ROT_DOCK[j % 4];
-    q.big = `translate3d(${f2(x)}px,${f2(y)}px,0) rotate(${rb}deg)`;
-    q.off = `translate3d(${f2(x)}px,${f2(y + H * 1.05)}px,0) rotate(${rb + 8}deg)`;
-    q.dock = `translate3d(${f2(dcx - bw / 2)}px,${f2(dcy - bh / 2)}px,0) rotate(${rd}deg) scale(${f4(s)})`;
     q.el.style.width = f2(bw) + 'px';
     q.el.style.height = f2(bh) + 'px';
     q.el.style.padding = f2(Math.max(6, Math.min(10, bw * .02))) + 'px';
   });
 }
 
-function show(b, k) {
-  const m = b.prints.length, fin = k === m;
-  b.el.classList.toggle('fin', fin);
+function place(b, a, e) {
+  const H = b.H;
+  b.reveal.style.transform = `translate3d(0,${f2((1 - e) * 100)}%,0)`;
+  b.after.style.transform = `translate3d(0,${f2((e - 1) * 100)}%,0) scale(${f4(1.06 - e * .06)})`;
+  const tape = f2(1 - clamp01(e / .4));
   b.prints.forEach((q, j) => {
-    q.el.style.transitionDelay = fin ? (j * .07).toFixed(2) + 's' : '0s';
-    q.el.style.transform = fin ? q.dock : j <= k ? q.big : q.off;
+    const u = easeOut(a[j]), rise = 1 - u;
+    const s = lerp(1, q.ds, e) * (1 + rise * .04);
+    const x = lerp(q.cx, q.dcx, e) - q.bw / 2;
+    const y = lerp(q.cy, q.dcy, e) - q.bh / 2 + rise * H * .4;
+    const r = lerp(ROT_BIG[j % 4], ROT_DOCK[j % 4], e) + rise * 7;
+    q.el.style.transform = `translate3d(${f2(x)}px,${f2(y)}px,0) rotate(${f2(r)}deg) scale(${f4(s)})`;
+    q.el.style.opacity = f2(clamp01(a[j] / .45));
+    q.el.style.visibility = a[j] > 0 ? 'visible' : 'hidden';
+    if (q.tape) q.tape.style.opacity = tape;
   });
-  b.trail.forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('seen', i < k); });
-  if (b.state && b.trail[k]) { b.state.textContent = b.trail[k].textContent; b.state.classList.toggle('fin', fin); }
 }
 
-/* Jump straight to a stage with no animation (first paint, resize). */
-function snap(b, k) {
-  b.el.classList.add('nt');
-  show(b, k);
-  b.el.offsetWidth;
-  requestAnimationFrame(() => b.el.classList.remove('nt'));
+function mark(b, a, e) {
+  const m = b.prints.length;
+  let idx = 0;
+  a.forEach((v, j) => { if (v > .5) idx = j; });
+  if (e > .5) idx = m;
+  if (idx === b.idx) return;
+  b.idx = idx;
+  b.trail.forEach((li, k) => { li.classList.toggle('on', k === idx); li.classList.toggle('seen', k < idx); });
+  if (b.state && b.trail[idx]) { b.state.textContent = b.trail[idx].textContent; b.state.classList.toggle('fin', idx === m); }
 }
 
 function setActive(i) {
@@ -93,44 +119,74 @@ function setActive(i) {
   steps.forEach((s, k) => { s.classList.toggle('on', k === i); if (k === i) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
 }
 
-let span = 1;
-const measure = () => { span = Math.max(1, pin.offsetHeight - innerHeight); };
-function progress() {
-  const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / span));
-  const x = p * n, i = Math.min(n - 1, Math.floor(x)), t = Math.min(1, x - i);
-  return { i, t };
-}
-function update(instant) {
-  if (reduce) { builds.forEach(b => { if (b.k !== b.prints.length) { b.k = b.prints.length; snap(b, b.k); } }); return; }
-  const { i, t } = progress();
-  setActive(i);
-  builds.forEach((b, k) => {
-    const target = k < i ? b.prints.length : k > i ? 0 : stageAt(b.prints.length, t);
-    if (target === b.k && !instant) return;
-    b.k = target;
-    if (instant) snap(b, target); else show(b, target);
-  });
-  steps.forEach((s, k) => s.style.setProperty('--f', k < i ? 1 : k > i ? 0 : f4(Math.min(1, t / .9))));
+function render(b, t) {
+  if (!b.W) layout(b);
+  if (t === b.lastT || !b.W) return;
+  b.lastT = t;
+  const { a, e } = timing(b.prints.length, t);
+  place(b, a, e);
+  mark(b, a, e);
 }
 
+const fills = steps.map(() => -1);
+function draw(p) {
+  const x = p * n, i = Math.min(n - 1, Math.floor(x)), t = Math.min(1, x - i);
+  setActive(i);
+  builds.forEach((b, k) => render(b, k < i ? 1 : k > i ? 0 : t));
+  steps.forEach((s, k) => {
+    const f = k < i ? 1 : k > i ? 0 : +f4(Math.min(1, t / DOCK_B));
+    if (f !== fills[k]) { fills[k] = f; s.style.setProperty('--f', f); }
+  });
+}
+
+/* Eased scroll progress: the shown position follows the real one like a
+   critically damped spring, so a wheel click gathers speed and settles
+   smoothly instead of lurching. Exact per-frame solution, so it behaves
+   the same at 30, 60 or 120 frames a second. */
+const OMEGA = 11;
+let target = 0, shown = 0, vel = 0, raf = 0, last = 0, span = 1, jump = false;
+const measure = () => { span = Math.max(1, pin.offsetHeight - innerHeight); };
+const read = () => {
+  const r = pin.getBoundingClientRect();
+  return { p: clamp01(-r.top / span), away: r.bottom < -innerHeight || r.top > innerHeight * 2 };
+};
+function frame(now) {
+  raf = 0;
+  const dt = last ? Math.min(.064, (now - last) / 1000) : 1 / 60;
+  last = now;
+  const d = shown - target, e = Math.exp(-OMEGA * dt), c = vel + OMEGA * d;
+  shown = target + (d + c * dt) * e;
+  vel = (vel - OMEGA * c * dt) * e;
+  if (Math.abs(shown - target) * span < .3 && Math.abs(vel) * span < 6) { shown = target; vel = 0; }
+  draw(clamp01(shown));
+  if (shown !== target) raf = requestAnimationFrame(frame); else last = 0;
+}
+function onScroll() {
+  const r = read();
+  target = r.p;
+  if (r.away || jump) { shown = target; vel = 0; jump = false; }
+  if (!raf) raf = requestAnimationFrame(frame);
+}
+
+/* Step buttons jump straight to that build, finished; the builds
+   cross-fade instead of every photo racing past on the way. */
 steps.forEach((s, k) => s.addEventListener('click', () => {
   const top = pin.getBoundingClientRect().top + window.scrollY;
-  window.scrollTo({ top: top + span * (k + .9) / n, behavior: 'smooth' });
+  jump = true;
+  window.scrollTo({ top: Math.round(top + span * (k + .96) / n), behavior: 'instant' });
 }));
 
-if (reduce) work.classList.add('static');
-let queued = false;
-window.addEventListener('scroll', () => {
-  if (queued || reduce) return;
-  queued = true;
-  requestAnimationFrame(() => { queued = false; update(false); });
-}, { passive: true });
-window.addEventListener('resize', measure, { passive: true });
+if (reduce) {
+  work.classList.add('static');
+} else {
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
 function relayout() {
   builds.forEach(layout);
+  if (reduce) { builds.forEach(b => render(b, 1)); return; }
   measure();
-  builds.forEach(b => { b.k = -1; });
-  update(true);
+  target = shown = read().p; vel = 0;
+  draw(shown);
 }
 const ro = new ResizeObserver(() => requestAnimationFrame(relayout));
 ro.observe(pin);

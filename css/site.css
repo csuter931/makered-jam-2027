@@ -83,7 +83,7 @@ a{color:inherit}
 .work-head{padding-block:clamp(56px,7vw,96px) 4px}
 .work-head h2{color:#fff;font-size:clamp(36px,5vw,64px)}
 .work-head p{max-width:56ch;margin:16px 0 0;color:#c9d6ea;font-size:18px}
-.pin{position:relative;height:calc(var(--n,4) * 100svh + 100svh)}
+.pin{position:relative;height:calc(var(--n,4) * 170svh + 100svh)}
 .sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:18px;padding-block:18px 24px}
 .steps,.builds{width:100%;max-width:1320px;margin:0 auto}
 .steps{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
@@ -108,14 +108,11 @@ a{color:inherit}
 .trail li.on::before{background:var(--alabaster);color:#413C38;box-shadow:none}
 .trail li.fin.on::before{background:var(--carolina);color:#00205B}
 .stage{grid-area:stage;position:relative;width:100%;height:100%;overflow:hidden;border-radius:12px;background-color:#0b2b6e;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
-.reveal{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,100%,0);transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
-.after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(0,-100%,0) scale(1.06);transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
-.build.fin .reveal,.build.fin .after{transform:none}
-.print{position:absolute;left:0;top:0;margin:0;padding:8px;background:#fff;border-radius:3px;box-shadow:0 8px 22px rgba(0,10,40,.45);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,.8,.24,1);will-change:transform;backface-visibility:hidden}
+.reveal{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,100%,0);will-change:transform}
+.after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate3d(0,-100%,0) scale(1.06);will-change:transform}
+.print{position:absolute;left:0;top:0;margin:0;padding:8px;background:#fff;border-radius:3px;box-shadow:0 8px 22px rgba(0,10,40,.45);transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden}
 .print img{display:block;width:100%;height:100%;object-fit:cover}
-.tape{position:absolute;left:50%;top:-11px;transform:translateX(-50%) rotate(-2deg);padding:3px 12px;background:rgba(237,234,224,.95);color:#413C38;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:opacity .35s;will-change:opacity}
-.build.fin .tape{opacity:0}
-.nt .print,.nt .reveal,.nt .after,.nt .tape,.static .print,.static .reveal,.static .after{transition:none!important}
+.tape{position:absolute;left:50%;top:-11px;transform:translateX(-50%) rotate(-2deg);padding:3px 12px;background:rgba(237,234,224,.95);color:#413C38;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .static .pin{height:auto}
 .static .sticky{position:static;height:auto;display:block;padding-block:8px 24px}
 .static .steps{display:none}

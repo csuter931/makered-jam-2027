@@ -91,13 +91,14 @@ a{color:inherit}
 .step i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
 .step i::after{content:"";display:block;height:100%;background:var(--orange);transform:scaleX(var(--f,0));transform-origin:0 50%}
 .step.on,.step:hover{color:#fff}
-.builds{position:relative;overflow:hidden}
-.build{position:absolute;inset:0;display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,2fr);grid-template-areas:"head stage" "body stage" "trail stage";grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(28px,3.6vw,56px);visibility:hidden;opacity:0;will-change:transform}
+.builds{position:relative}
+.build{position:absolute;inset:0;display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,2fr);grid-template-areas:"head stage" "body stage" "trail stage";grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(28px,3.6vw,56px);visibility:hidden;opacity:0}
 .build.on{visibility:visible;opacity:1}
+.build.out{z-index:1}
+.build.out .stage{background:none}
 .bhead{grid-area:head;padding-top:6px}
 .bbody{grid-area:body;margin-top:18px}
 .build h3{color:#fff;font-size:clamp(34px,3.8vw,54px)}
-.state{display:none}
 .desc{margin:0;color:#d6e0f0;font-size:19px;line-height:1.55;max-width:34ch}
 .trail{grid-area:trail;align-self:end;list-style:none;margin:24px 0 0;padding:0;counter-reset:t}
 .trail li{display:flex;align-items:center;gap:12px;padding:6px 0;font-weight:700;font-size:15px;line-height:1.3;color:#8ea3c7;transition:color .25s}
@@ -116,8 +117,7 @@ a{color:inherit}
 .static .pin{height:auto}
 .static .sticky{position:static;height:auto;display:block;padding-block:8px 24px}
 .static .steps{display:none}
-.static .builds{overflow:visible}
-.static .build{position:relative;visibility:visible;opacity:1;transform:none!important;will-change:auto;margin-bottom:72px;grid-template-rows:auto auto 1fr}
+.static .build{position:relative;visibility:visible;opacity:1;margin-bottom:72px;grid-template-rows:auto auto 1fr}
 .static .stage{height:auto;aspect-ratio:4/3;align-self:start}
 
 /* What to expect */
@@ -151,8 +151,6 @@ footer{background:var(--royal);color:#c9d6ea;font-size:15px;padding-block:32px c
 .bhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:0}
 .build h3{flex:none}
 .build h3{font-size:clamp(30px,5vw,44px)}
-.state{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:4px 12px;border-radius:999px;background:var(--alabaster);color:#413C38;font-weight:800;font-size:15px;white-space:nowrap}
-.state.fin{background:var(--carolina);color:#00205B}
 .bbody{margin-top:0}
 .desc{font-size:17px;max-width:none}
 .trail{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
@@ -172,7 +170,6 @@ footer{background:var(--royal);color:#c9d6ea;font-size:15px;padding-block:32px c
 .steps{gap:8px}
 .step{font-size:13px;gap:7px}
 .build h3{font-size:30px}
-.state{font-size:13px;padding:3px 10px}
 .desc{font-size:15px}
 .join-main .btn.big{display:flex;width:100%}
 .price-card{padding:16px}

@@ -12,8 +12,9 @@ const f4 = v => v.toFixed(4);
    Not rushed: each build gets 1.7 screens of scroll; a print rises 40% of
    the stage height while it fades in, and the finished exhibit wipes up as
    the prints dock, so nothing moves much faster than the page itself.
-   Between builds the finished one slides up and out while the next slides
-   in from below, at exactly the speed of the scroll, like the page moving on.
+   Between builds everything stays on the same grid: the finished build
+   fades out while the next one's first photo rises in like the others,
+   all tied to the scroll.
    Cheap: sizes are set once per resize; each frame touches only
    transform and opacity, and only on the build in view. */
 const work = document.getElementById('work');
@@ -25,8 +26,8 @@ const builds = [...pin.querySelectorAll('.build')].map(el => ({
   after: el.querySelector('.after'),
   prints: [...el.querySelectorAll('.print')].map(p => ({ el: p, tape: p.querySelector('.tape'), ar: +p.dataset.ar })),
   trail: [...el.querySelectorAll('.trail li')],
-  state: el.querySelector('.state'),
-  idx: -1, lastT: -1, W: 0, H: 0
+  text: [...el.querySelectorAll('.bhead,.bbody,.trail')],
+  idx: -1, lastT: -1, lastK: '', W: 0, H: 0
 }));
 const steps = [...pin.querySelectorAll('.step')];
 const n = builds.length;
@@ -44,8 +45,8 @@ const easeInOut = x => (1 - Math.cos(Math.PI * x)) / 2; // ease-in-out sine: on-
    another (overlapping a little) by .48; .52–.92 the prints dock while the
    finished photo wipes up; .92–1 hold on the finished exhibit. */
 const ARRIVE_A = .05, ARRIVE_B = .48, DOCK_A = .52, DOCK_B = .92;
-function timing(m, t) {
-  const a = [1], k = m - 1;
+function timing(m, t, a0 = 1) {
+  const a = [a0], k = m - 1;
   if (k > 0) {
     const overlap = .15, dur = (ARRIVE_B - ARRIVE_A) / (k - (k - 1) * overlap);
     for (let j = 1; j < m; j++) {
@@ -59,7 +60,7 @@ function timing(m, t) {
 /* Sizes and the two resting positions (big, docked) for every print. */
 function layout(b) {
   const W = b.stage.clientWidth, H = b.stage.clientHeight, m = b.prints.length;
-  b.W = W; b.H = H; b.lastT = -1;
+  b.W = W; b.H = H; b.lastK = '';
   if (!W || !H) return;
   const small = W < 560;
   const BW = W * (small ? .8 : .6), BH = H * (small ? .66 : .7);
@@ -85,8 +86,12 @@ function layout(b) {
   });
 }
 
-function place(b, a, e) {
+/* fade: the build's photos and words fading out at a hand-off (1 = solid);
+   words: its text fading in or out. */
+function place(b, a, e, fade, words) {
   const H = b.H;
+  b.reveal.style.opacity = f2(fade);
+  b.text.forEach(el => { el.style.opacity = f2(words); });
   b.reveal.style.transform = `translate3d(0,${f2((1 - e) * 100)}%,0)`;
   b.after.style.transform = `translate3d(0,${f2((e - 1) * 100)}%,0) scale(${f4(1.06 - e * .06)})`;
   const tape = f2(1 - clamp01(e / .4));
@@ -97,7 +102,7 @@ function place(b, a, e) {
     const y = lerp(q.cy, q.dcy, e) - q.bh / 2 + rise * H * .4;
     const r = lerp(ROT_BIG[j % 4], ROT_DOCK[j % 4], e) + rise * 7;
     q.el.style.transform = `translate3d(${f2(x)}px,${f2(y)}px,0) rotate(${f2(r)}deg) scale(${f4(s)})`;
-    q.el.style.opacity = f2(clamp01(a[j] / .45));
+    q.el.style.opacity = f2(clamp01(a[j] / .45) * fade);
     q.el.style.visibility = a[j] > 0 ? 'visible' : 'hidden';
     if (q.tape) q.tape.style.opacity = tape;
   });
@@ -111,7 +116,6 @@ function mark(b, a, e) {
   if (idx === b.idx) return;
   b.idx = idx;
   b.trail.forEach((li, k) => { li.classList.toggle('on', k === idx); li.classList.toggle('seen', k < idx); });
-  if (b.state && b.trail[idx]) { b.state.textContent = b.trail[idx].textContent; b.state.classList.toggle('fin', idx === m); }
 }
 
 function setActive(i) {
@@ -120,60 +124,65 @@ function setActive(i) {
   steps.forEach((s, k) => { s.classList.toggle('on', k === i); if (k === i) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
 }
 
-function render(b, t) {
+function render(b, t, fade = 1, words = 1, a0 = 1) {
   if (!b.W) layout(b);
-  if (t === b.lastT || !b.W) return;
-  b.lastT = t;
-  const { a, e } = timing(b.prints.length, t);
-  place(b, a, e);
+  if (!b.W) return;
+  const key = t + '|' + fade + '|' + words + '|' + a0;
+  if (key === b.lastK) return;
+  b.lastK = key;
+  const { a, e } = timing(b.prints.length, t, a0);
+  place(b, a, e, fade, words);
   mark(b, a, e);
 }
 
 /* Scroll geometry, in pixels: each build plays over SEG of scroll, then a
-   hand-off of SLIDE moves it up and the next one in. SLIDE equals the
-   distance the builds travel, so during a hand-off they move 1:1 with the
-   page. The pin's height is set from these so the section ends exactly
-   when the last build is finished. */
-const PER_BUILD = 1.7, GAP = 48;
-const buildsEl = pin.querySelector('.builds'), sticky = pin.querySelector('.sticky');
-let SEG = 1, SLIDE = 1, TRAVEL = 1, span = 1;
+   hand-off of HAND to the next. The pin's height is set from these so the
+   section ends exactly when the last build is finished. */
+const PER_BUILD = 1.7, PER_HAND = .7;
+const sticky = pin.querySelector('.sticky');
+let SEG = 1, HAND = 1, span = 1;
 function measure() {
   const vh = sticky.clientHeight || innerHeight;
   SEG = PER_BUILD * vh;
-  TRAVEL = buildsEl.clientHeight + GAP;
-  SLIDE = TRAVEL;
-  span = n * SEG + (n - 1) * SLIDE;
+  HAND = PER_HAND * vh;
+  span = n * SEG + (n - 1) * HAND;
   const h = Math.round(span + vh) + 'px';
   if (pin.style.height !== h) pin.style.height = h;
 }
 
-const fills = steps.map(() => -1), shift = builds.map(() => NaN), vis = builds.map(() => null);
-function setShift(k, y) {
-  if (y === shift[k]) return;
-  shift[k] = y;
-  builds[k].el.style.transform = `translate3d(0,${f2(y)}px,0)`;
+const smooth = (a, c, x) => { const v = clamp01((x - a) / (c - a)); return v * v * (3 - 2 * v); };
+const fills = steps.map(() => -1), vis = builds.map(() => null), top_ = builds.map(() => null);
+function setVis(j, on, over) {
+  if (on !== vis[j]) { vis[j] = on; builds[j].el.classList.toggle('on', on); }
+  if (over !== top_[j]) { top_[j] = over; builds[j].el.classList.toggle('out', over); }
 }
-function setVis(k, v) {
-  if (v === vis[k]) return;
-  vis[k] = v;
-  builds[k].el.classList.toggle('on', v);
-}
+/* Hand-off, u in 0..1: the finished build's photos and words fade out
+   (0–60%), the next build's words fade in (40–100%) and its first photo
+   rises in (35–100%). The outgoing build sits on top with a clear stage,
+   so the grid underneath never changes. */
 function draw(s) {
-  const P = SEG + SLIDE;
+  const P = SEG + HAND;
   const k = Math.min(n - 1, Math.max(0, Math.floor(s / P)));
   const w = s - k * P;
-  const sliding = k < n - 1 && w > SEG;
-  const u = sliding ? clamp01((w - SEG) / SLIDE) : 0;
-  const t = sliding ? 1 : clamp01(w / SEG);
+  const hand = k < n - 1 && w > SEG;
+  const u = hand ? clamp01((w - SEG) / HAND) : 0;
+  const t = hand ? 1 : clamp01(w / SEG);
   builds.forEach((b, j) => {
-    render(b, j < k ? 1 : j > k ? 0 : t);
-    const on = j === k || (sliding && j === k + 1);
-    setVis(j, on);
-    if (on) setShift(j, j === k ? -u * TRAVEL : (1 - u) * TRAVEL);
+    if (j === k) {
+      const out = hand ? 1 - smooth(0, .6, u) : 1;
+      render(b, t, out, out);
+      setVis(j, true, hand);
+    } else if (hand && j === k + 1) {
+      render(b, 0, 1, smooth(.4, 1, u), clamp01((u - .35) / .65));
+      setVis(j, true, false);
+    } else {
+      render(b, j < k ? 1 : 0);
+      setVis(j, false, false);
+    }
   });
-  setActive(sliding && u > .5 ? k + 1 : k);
+  setActive(hand && u > .5 ? k + 1 : k);
   steps.forEach((st, j) => {
-    const f = j < k ? 1 : j > k ? 0 : sliding ? 1 : +f4(Math.min(1, t / DOCK_B));
+    const f = j < k ? 1 : j > k ? 0 : hand ? 1 : +f4(Math.min(1, t / DOCK_B));
     if (f !== fills[j]) { fills[j] = f; st.style.setProperty('--f', f); }
   });
 }
@@ -211,7 +220,7 @@ function onScroll() {
 steps.forEach((st, k) => st.addEventListener('click', () => {
   const top = pin.getBoundingClientRect().top + window.scrollY;
   jump = true;
-  window.scrollTo({ top: Math.round(top + k * (SEG + SLIDE) + SEG * .96), behavior: 'instant' });
+  window.scrollTo({ top: Math.round(top + k * (SEG + HAND) + SEG * .96), behavior: 'instant' });
 }));
 
 if (reduce) {

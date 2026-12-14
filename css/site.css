@@ -91,9 +91,9 @@ a{color:inherit}
 .step i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
 .step i::after{content:"";display:block;height:100%;background:var(--orange);transform:scaleX(var(--f,0));transform-origin:0 50%}
 .step.on,.step:hover{color:#fff}
-.builds{position:relative}
-.build{position:absolute;inset:0;display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,2fr);grid-template-areas:"head stage" "body stage" "trail stage";grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(28px,3.6vw,56px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
-.build.on{opacity:1;visibility:visible}
+.builds{position:relative;overflow:hidden}
+.build{position:absolute;inset:0;display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,2fr);grid-template-areas:"head stage" "body stage" "trail stage";grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(28px,3.6vw,56px);visibility:hidden;opacity:0;will-change:transform}
+.build.on{visibility:visible;opacity:1}
 .bhead{grid-area:head;padding-top:6px}
 .bbody{grid-area:body;margin-top:18px}
 .build h3{color:#fff;font-size:clamp(34px,3.8vw,54px)}
@@ -116,7 +116,8 @@ a{color:inherit}
 .static .pin{height:auto}
 .static .sticky{position:static;height:auto;display:block;padding-block:8px 24px}
 .static .steps{display:none}
-.static .build{position:relative;opacity:1;visibility:visible;margin-bottom:72px;grid-template-rows:auto auto 1fr}
+.static .builds{overflow:visible}
+.static .build{position:relative;visibility:visible;opacity:1;transform:none!important;will-change:auto;margin-bottom:72px;grid-template-rows:auto auto 1fr}
 .static .stage{height:auto;aspect-ratio:4/3;align-self:start}
 
 /* What to expect */

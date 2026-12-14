@@ -12,6 +12,8 @@ const f4 = v => v.toFixed(4);
    Not rushed: each build gets 1.7 screens of scroll; a print rises 40% of
    the stage height while it fades in, and the finished exhibit wipes up as
    the prints dock, so nothing moves much faster than the page itself.
+   Between builds the finished one slides up and out while the next slides
+   in from below, at exactly the speed of the scroll, like the page moving on.
    Cheap: sizes are set once per resize; each frame touches only
    transform and opacity, and only on the build in view. */
 const work = document.getElementById('work');
@@ -115,7 +117,6 @@ function mark(b, a, e) {
 function setActive(i) {
   if (i === cur) return;
   cur = i;
-  builds.forEach((b, k) => b.el.classList.toggle('on', k === i));
   steps.forEach((s, k) => { s.classList.toggle('on', k === i); if (k === i) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
 }
 
@@ -128,27 +129,64 @@ function render(b, t) {
   mark(b, a, e);
 }
 
-const fills = steps.map(() => -1);
-function draw(p) {
-  const x = p * n, i = Math.min(n - 1, Math.floor(x)), t = Math.min(1, x - i);
-  setActive(i);
-  builds.forEach((b, k) => render(b, k < i ? 1 : k > i ? 0 : t));
-  steps.forEach((s, k) => {
-    const f = k < i ? 1 : k > i ? 0 : +f4(Math.min(1, t / DOCK_B));
-    if (f !== fills[k]) { fills[k] = f; s.style.setProperty('--f', f); }
+/* Scroll geometry, in pixels: each build plays over SEG of scroll, then a
+   hand-off of SLIDE moves it up and the next one in. SLIDE equals the
+   distance the builds travel, so during a hand-off they move 1:1 with the
+   page. The pin's height is set from these so the section ends exactly
+   when the last build is finished. */
+const PER_BUILD = 1.7, GAP = 48;
+const buildsEl = pin.querySelector('.builds'), sticky = pin.querySelector('.sticky');
+let SEG = 1, SLIDE = 1, TRAVEL = 1, span = 1;
+function measure() {
+  const vh = sticky.clientHeight || innerHeight;
+  SEG = PER_BUILD * vh;
+  TRAVEL = buildsEl.clientHeight + GAP;
+  SLIDE = TRAVEL;
+  span = n * SEG + (n - 1) * SLIDE;
+  const h = Math.round(span + vh) + 'px';
+  if (pin.style.height !== h) pin.style.height = h;
+}
+
+const fills = steps.map(() => -1), shift = builds.map(() => NaN), vis = builds.map(() => null);
+function setShift(k, y) {
+  if (y === shift[k]) return;
+  shift[k] = y;
+  builds[k].el.style.transform = `translate3d(0,${f2(y)}px,0)`;
+}
+function setVis(k, v) {
+  if (v === vis[k]) return;
+  vis[k] = v;
+  builds[k].el.classList.toggle('on', v);
+}
+function draw(s) {
+  const P = SEG + SLIDE;
+  const k = Math.min(n - 1, Math.max(0, Math.floor(s / P)));
+  const w = s - k * P;
+  const sliding = k < n - 1 && w > SEG;
+  const u = sliding ? clamp01((w - SEG) / SLIDE) : 0;
+  const t = sliding ? 1 : clamp01(w / SEG);
+  builds.forEach((b, j) => {
+    render(b, j < k ? 1 : j > k ? 0 : t);
+    const on = j === k || (sliding && j === k + 1);
+    setVis(j, on);
+    if (on) setShift(j, j === k ? -u * TRAVEL : (1 - u) * TRAVEL);
+  });
+  setActive(sliding && u > .5 ? k + 1 : k);
+  steps.forEach((st, j) => {
+    const f = j < k ? 1 : j > k ? 0 : sliding ? 1 : +f4(Math.min(1, t / DOCK_B));
+    if (f !== fills[j]) { fills[j] = f; st.style.setProperty('--f', f); }
   });
 }
 
-/* Eased scroll progress: the shown position follows the real one like a
+/* Eased scroll position: the shown position follows the real one like a
    critically damped spring, so a wheel click gathers speed and settles
    smoothly instead of lurching. Exact per-frame solution, so it behaves
    the same at 30, 60 or 120 frames a second. */
 const OMEGA = 11;
-let target = 0, shown = 0, vel = 0, raf = 0, last = 0, span = 1, jump = false;
-const measure = () => { span = Math.max(1, pin.offsetHeight - innerHeight); };
+let target = 0, shown = 0, vel = 0, raf = 0, last = 0, jump = false;
 const read = () => {
   const r = pin.getBoundingClientRect();
-  return { p: clamp01(-r.top / span), away: r.bottom < -innerHeight || r.top > innerHeight * 2 };
+  return { s: Math.min(span, Math.max(0, -r.top)), away: r.bottom < -innerHeight || r.top > innerHeight * 2 };
 };
 function frame(now) {
   raf = 0;
@@ -157,23 +195,23 @@ function frame(now) {
   const d = shown - target, e = Math.exp(-OMEGA * dt), c = vel + OMEGA * d;
   shown = target + (d + c * dt) * e;
   vel = (vel - OMEGA * c * dt) * e;
-  if (Math.abs(shown - target) * span < .3 && Math.abs(vel) * span < 6) { shown = target; vel = 0; }
-  draw(clamp01(shown));
+  if (Math.abs(shown - target) < .3 && Math.abs(vel) < 6) { shown = target; vel = 0; }
+  draw(Math.min(span, Math.max(0, shown)));
   if (shown !== target) raf = requestAnimationFrame(frame); else last = 0;
 }
 function onScroll() {
   const r = read();
-  target = r.p;
+  target = r.s;
   if (r.away || jump) { shown = target; vel = 0; jump = false; }
   if (!raf) raf = requestAnimationFrame(frame);
 }
 
-/* Step buttons jump straight to that build, finished; the builds
-   cross-fade instead of every photo racing past on the way. */
-steps.forEach((s, k) => s.addEventListener('click', () => {
+/* Step buttons jump straight to that build, finished, rather than
+   racing every photo past on the way. */
+steps.forEach((st, k) => st.addEventListener('click', () => {
   const top = pin.getBoundingClientRect().top + window.scrollY;
   jump = true;
-  window.scrollTo({ top: Math.round(top + span * (k + .96) / n), behavior: 'instant' });
+  window.scrollTo({ top: Math.round(top + k * (SEG + SLIDE) + SEG * .96), behavior: 'instant' });
 }));
 
 if (reduce) {
@@ -185,11 +223,11 @@ function relayout() {
   builds.forEach(layout);
   if (reduce) { builds.forEach(b => render(b, 1)); return; }
   measure();
-  target = shown = read().p; vel = 0;
+  target = shown = read().s; vel = 0;
   draw(shown);
 }
 const ro = new ResizeObserver(() => requestAnimationFrame(relayout));
-ro.observe(pin);
+ro.observe(sticky);
 builds.forEach(b => ro.observe(b.stage));
 relayout();
 
